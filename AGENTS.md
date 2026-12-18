@@ -56,6 +56,12 @@ adb shell am start -n com.example.christmasmr.p14ed8f63/.platform.LaunchActivity
 - 交互降级：若手部追踪或粒子组件初始化失败会静默降级，不影响拖拽/轻点与手动雪花；若世界锚点不可用则退回 Stage 原点案前 1.25m 固定摆放。
 - 默认锚点位置：`ChristmasWorld.DEFAULT_ROOT_POS = Vector3(0, 0, -1.25)`；树在锚点原点，礼盒堆在右前方约 (0.6~1.1, 0, 0.1~0.5)，胶囊在左/上方。
 
+## PICO Vibe Lab 提交兼容
+- 技术栈选 `Android Spatial`，平台会拉取 GitHub 仓库并云端打包校验，只接受 GitHub 仓库 + 完整 Commit ID。
+- 已验证本地 `assembleRelease` 成功，仅产出 `app/build/outputs/apk/release/app-release-unsigned.apk`；未配置 release 签名（由平台统一签名）。
+- `gradle/wrapper/gradle-wrapper.properties` 使用官方分发地址 `https://services.gradle.org/distributions/gradle-8.13-bin.zip`，构建脚本 Java/Kotlin 目标为 11（≤ 云端 JDK 17）。
+- `local.properties`、`.gradle/`、`.kotlin/`、`build/` 不入库；无 `mavenLocal()`、无签名密钥、无私有依赖。
+
 ## 后续自然演进方向
 1. 真机调参：按实际手部追踪数据校准摇树/触星阈值与锚点距离，必要时改用 pinch 手势触发胶囊抓取。
 2. 墙面/门框吸附：把工具箱装饰默认摆放改为最近垂直平面投影并支持吸附边框。
